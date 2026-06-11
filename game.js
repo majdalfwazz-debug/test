@@ -166,7 +166,9 @@ function catIcon(cat){
     "إلكترونيات":"🔌","عالم الطيران":"✈️","آلات وعمالقة":"🚜","رياضة":"⚽",
     "سينما وأفلام":"🎬","موسيقى":"🎵","علوم وطبيعة":"🔬","فضاء وفلك":"🚀",
     "عالم الحيوان":"🐾","لغة عربية":"📖","حضارات وآثار":"🏺","اقتصاد ومال":"💰",
-    "اختراعات ومخترعون":"💡","معلومات عامة متنوعة":"❓"
+    "اختراعات ومخترعون":"💡","معلومات عامة متنوعة":"❓",
+    "ألعاب فيديو":"🎮","الطب والصحة":"⚕️","الفن والرسم":"🎨",
+    "أديان ومعتقدات":"🕌","البيئة والمناخ":"🌱","عجائب الدنيا والمعالم":"🗽"
   };
   return icons[cat] || '🔸';
 }
@@ -257,9 +259,13 @@ function scorePop(teamIdx, amount){
 // ---------- Question Modal ----------
 function openQuestion(cat, diff, slot, cellEl){
   const slotData = state.board[cat][diff][slot];
+  const order = [0,1,2,3];
+  shuffleArr(order);
   currentQ = {
     cat, diff, slot, cellEl,
     data: slotData.data,
+    options: order.map(i=>slotData.data.o[i]),
+    correctIndex: order.indexOf(slotData.data.c),
     activeTeam: state.turnIndex,
     stealTeam: null,
     doubleMode: false,
@@ -287,7 +293,7 @@ function renderQuestion(){
   // options
   const optsEl = document.getElementById('optionsGrid');
   optsEl.innerHTML='';
-  currentQ.data.o.forEach((opt, i)=>{
+  currentQ.options.forEach((opt, i)=>{
     const btn = document.createElement('button');
     btn.className='option-btn';
     btn.textContent = opt;
@@ -349,7 +355,7 @@ function useFifty(){
   const responder = currentQ.stealTeam!==null ? currentQ.stealTeam : currentQ.activeTeam;
   state.teams[responder].helpers.fifty = false;
   // remove two wrong options
-  const wrongIdx = [0,1,2,3].filter(i=>i!==currentQ.data.c);
+  const wrongIdx = [0,1,2,3].filter(i=>i!==currentQ.correctIndex);
   shuffleArr(wrongIdx);
   const toRemove = wrongIdx.slice(0,2);
   toRemove.forEach(i=>{
@@ -425,7 +431,7 @@ function submitAnswer(selectedIdxs){
   currentQ.answered = true;
   stopTimer();
 
-  const correctIdx = currentQ.data.c;
+  const correctIdx = currentQ.correctIndex;
   const isCorrect = selectedIdxs.includes(correctIdx);
 
   // visual feedback
