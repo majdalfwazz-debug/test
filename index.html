@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سين جيم - لعبة الأسئلة الجماعية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- شاشة الإعداد -->
+<div id="setupScreen" class="screen active">
+  <h1 class="title">🎯 سين جيم</h1>
+  <div class="subtitle">لعبة الأسئلة الجماعية للفرق</div>
+  <div class="card-panel">
+    <h3 style="text-align:center;margin-top:0;">كم عدد الفرق؟</h3>
+    <div class="team-count-row" id="teamCountRow"></div>
+    <h3 style="text-align:center;">أسماء الفرق</h3>
+    <div id="teamNamesWrap"></div>
+    <div style="text-align:center;margin-top:20px;">
+      <button class="btn" id="startGameBtn">🚀 ابدأ اللعبة</button>
+    </div>
+  </div>
+  <div class="footer-actions">
+    <button class="btn secondary" id="resetBankBtn" style="font-size:.85rem;padding:8px 16px;">
+      🔄 إعادة تعيين بنك الأسئلة
+    </button>
+  </div>
+</div>
+
+<!-- شاشة اختيار المجموعات -->
+<div id="draftScreen" class="screen">
+  <h1 class="title" style="font-size:2rem;">اختيار المجموعات</h1>
+  <div class="draft-header">
+    <div class="muted">دور الاختيار <span id="draftCounter"></span></div>
+    <div class="current-picker" id="draftPicker"></div>
+  </div>
+  <div class="categories-grid" id="categoriesGrid"></div>
+</div>
+
+<!-- شاشة اللوحة الرئيسية -->
+<div id="boardScreen" class="screen">
+  <h1 class="title" style="font-size:2rem;">🎯 سين جيم</h1>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="board-wrap">
+    <div class="board" id="board"></div>
+  </div>
+</div>
+
+<!-- نافذة السؤال -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="q-modal">
+    <div class="q-meta">
+      <div class="q-cat-badge" id="qCatBadge"></div>
+      <div class="q-turn-badge" id="qTurnBadge"></div>
+      <div class="q-points-badge" id="qPointsBadge"></div>
+    </div>
+    <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar"></div></div>
+    <div class="steal-banner" id="stealBanner" style="display:none;"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="options-grid" id="optionsGrid"></div>
+    <div class="confirm-btn-row" id="confirmRow"></div>
+    <div class="helpers-row" id="helpersRow"></div>
+    <div class="q-result" id="qResult"></div>
+    <div class="confirm-btn-row" id="nextBtnWrap"></div>
+  </div>
+</div>
+
+<!-- شاشة النهاية -->
+<div id="endScreen" class="screen">
+  <h1 class="title" id="endTitle">🏆 النتيجة النهائية</h1>
+  <div class="podium" id="podium"></div>
+  <div class="footer-actions">
+    <button class="btn" id="newGameBtn">🔁 لعبة جديدة</button>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
